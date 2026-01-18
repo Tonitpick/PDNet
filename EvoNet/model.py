@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
-from EvoNet.net.utils import warp, make_grid, dewarp
-from EvoNet.net.evolution_network import Evolution_Network
+from utils import warp, make_grid, dewarp
+from evolution_network import Evolution_Network
 
 
 class Evo_Net(nn.Module):
