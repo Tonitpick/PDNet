@@ -1,6 +1,6 @@
-# Generative Spatiotemporal Refinement Network (Stage 2)
+# Coarse-to-Fine Spatial Downscaling(Stage 2)
 
-This repository contains the implementation of the **Stage 2: Refinement Module** for the spatiotemporal downscaling framework submitted to **IJCAI 202X**.
+This repository contains the implementation of the **Coarse-to-Fine Spatial Downscaling** for the spatiotemporal downscaling framework submitted to **IJCAI 2026**.
 
 ## 1. Introduction
 

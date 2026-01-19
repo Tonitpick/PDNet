@@ -1,8 +1,8 @@
 
 
-# Physics-Guided Evolution Network (Evo-Net) for Spatiotemporal Forecasting
+# Physics-Guided Temporal Downscaling
 
-This repository contains the official PyTorch implementation of the **Evo-Net**, as described in the paper submitted to **IJCAI 202X**.
+This repository contains the official PyTorch implementation of the **stage1**, as described in the paper submitted to **IJCAI 2026**.
 
 ## 1. Introduction
 
@@ -104,7 +104,7 @@ python main.py --batch_size 64 --epochs 200 --data_folder ./data
 
 ## 6. Method Overview
 
-The `Evo_Net` class (in `model.py`) performs the following steps during the forward pass:
+The `EvoNet` class (in `model.py`) performs the following steps during the forward pass:
 
 1. **Physics Prior**: Extracts U/V wind components from specific input channels (`u_idxs=[3,8,13]`, `v_idxs=[4,9,14]`) to compute a base motion field.
 2. **Evolution Prediction**: Feeds inputs, DEM, and time embeddings into the `Evolution_Network` to predict:

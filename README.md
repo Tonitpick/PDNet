@@ -1,88 +1,62 @@
+# PDNet: Official Implementation
 
-# Deep Learning Framework for Spatiotemporal Forecasting
+This repository contains the source code for the paper **"PDNet: A Physics-Embedded Generative Framework for Cross-Variable Precipitation Downscaling"**, submitted to **IJCAI 2026**.
 
-This repository contains the official implementation of the two-stage framework described in the paper submitted to **IJCAI 202X**.
+> **Note**: Due to the massive size of the training datasets (ERA5, CMIP6) and model checkpoints, this repository contains **source code only**. The pre-trained weights and data are not included in this submission.
 
-## 1. Overview
+## 📂 Project Structure
 
-Our framework addresses the challenge of high-resolution meteorological downscaling through a coarse-to-fine strategy. The project is divided into two independent but coupled stages:
-
-* **Stage 1: Physics-Guided Evolution (Evo-Net)**
-* Focuses on capturing **motion flow** and **physical evolution** (e.g., advection).
-* Uses a dual-branch U-Net guided by wind field priors.
-* *Located in:* `./EvoNet/`
-
-
-* **Stage 2: Generative Refinement (RefineNet)**
-* Focuses on **texture recovery** and **high-frequency detail reconstruction**.
-* Utilizes a SwinIR backbone with Spatiotemporal Feature Modulation (ST-GFM) and GAN-based losses.
-* *Located in:* `./CoarsetoFine/`
-
-
-
-## 2. Directory Structure
+The framework is organized into two sequential stages as described in the paper.
 
 ```text
 .
-├── EvoNet/      # Code for the Physics-Guided Temporal Downscaling
-│   ├── main.py
-│   ├── model.py
-│   └── README.md       # Detailed instructions for Stage 1
+├── Stage1/                       # [Stage 1] Physics-Guided Temporal Downscaling
+│   ├── main.py                   # Entry point for training Stage 1
+│   ├── model.py                  # EvoNet wrapper (Physics Adapter + Fusion)
+│   ├── evolution_network.py      # Core Dual-Branch U-Net architecture
+│   ├── dataset.py                # Data loader for ERA5 input (15 prognostic vars)
+│   ├── solver.py                 # Training/Validation loops & Motion constraints
+│   └── utils.py                  # Loss functions (Smoothness/Sparsity)
 │
-├── CoarsetoFine/   # Code for the Coarse-to-Fine Spatial Downscaling
-│   ├── main.py
-│   ├── models.py
-│   └── README.md       # Detailed instructions for Stage 2
+├── Stage2/                 # [Stage 2] Coarse-to-Fine Spatial Downscaling
+│   ├── main.py                   # Entry point for training Stage 2
+│   ├── models.py                 # Core Architectures: SwinIR, ST-GFM, RefineNet
+│   ├── layers.py                 # Basic blocks (DoubleConv, NoiseProjector)
+│   ├── dataset.py                # Data loader for Paired LR/HR data
+│   └── solver.py                 # GAN training logic (RaGAN + Gradient Loss)
 │
-├── data/               # Shared data folder (recommended)
-└── README.md           # This file
+├── data                         # (Placeholder) Directory for NetCDF data
+└── README.md
 
 ```
+## 🛠️ Environment Dependencies
 
-## 3. Environment Setup
+The code is built on **PyTorch**. Key dependencies include:
 
-Both stages share similar dependencies. You can set up a unified environment for the entire project:
+* `python >= 3.8`
+* `torch >= 1.8.0`
+* `numpy`
+* `netCDF4` (for data IO)
+
+## 🚀 Training Workflow
+
+Although data is not provided, the following commands illustrate how the modules are trained sequentially:
+
+**1. Train the Temporal Evolution Network (Stage 1)**
 
 ```bash
-# Basic requirements
-pip install torch numpy netCDF4
-
-# Optional: Visualization tools if needed
-pip install matplotlib cartopy
-
+cd Stage1
+python main.py --batch_size 32 --save_name evo_stage1
 ```
 
-* **Python**: 3.8+
-* **PyTorch**: 1.8+ (Tested on 1.10)
-
-## 4. Usage Workflow
-
-To reproduce the results reported in the paper, please follow this pipeline:
-
-### Step 1: Train the Evolution Network
-
-Go to the Stage 1 directory to train the physics-guided backbone. This model learns the global spatiotemporal patterns.
+**2. Train the Spatial Network (Stage 2)**
 
 ```bash
-cd Stage1_EvoNet
-python main.py --batch_size 64 --save_name evo_stage1
+cd ../Stage2
+python main.py --batch_size 32 --lr_g 2e-4
 
 ```
 
-### Step 2: Train the Refinement Network
+## 📄 License
 
-Go to the Stage 2 directory. This stage takes coarse inputs (or outputs from Stage 1) and refines them using the GAN framework.
-
-```bash
-cd ../Stage2_RefineNet
-python main.py --batch_size 16 --lr_g 2e-4
-
-```
-
-> **Note**: For detailed data preparation and specific arguments, please refer to the `README.md` file inside each sub-directory.
-
-## 5. License
-
-This project is released under the MIT License.
-
-
+This project is released under the **MIT License**.
